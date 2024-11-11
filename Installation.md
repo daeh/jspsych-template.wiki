@@ -49,9 +49,6 @@ cd your-project-name
 ## Installing Dependencies
 
 ```shell
-# Install corepack globally
-npm install -g corepack
-
 # Enable corepack
 corepack enable
 
@@ -61,6 +58,8 @@ yarn set version stable
 # Install dependencies
 yarn install
 ```
+
+If `corepack enable` fails, running `npm install -g corepack` might be necessary.
 
 ## IDE Configuration
 

@@ -1,12 +1,15 @@
 # Deployment Guide
 
+> [!WARNING]  
+> This section is under construction. Some of this information is out of date with the latest release of the template. Use with caution.
+
 This guide covers deploying your experiment to Firebase Hosting.
 
 ## Release Process
 
 The template includes a release script that automates deployment:
 
-```bash
+```shell
 yarn release
 ```
 
@@ -23,12 +26,12 @@ yarn release
 If you prefer to deploy manually:
 
 1. Build the project:
-```bash
+```shell
 yarn build
 ```
 
 2. Deploy to Firebase:
-```bash
+```shell
 yarn deploy
 ```
 
@@ -37,18 +40,18 @@ yarn deploy
 ### Git Workflow
 
 1. Create feature branch:
-```bash
+```shell
 git checkout -b feature/my-feature
 ```
 
 2. Make changes and commit:
-```bash
+```shell
 git add .
 git commit -m "Description of changes"
 ```
 
 3. Push changes:
-```bash
+```shell
 git push origin feature/my-feature
 ```
 

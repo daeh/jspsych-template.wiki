@@ -1,5 +1,8 @@
 # Firebase Setup
 
+> [!WARNING]  
+> This section is under construction. Some of this information is out of date with the latest release of the template. Use with caution.
+
 This guide walks you through setting up Firebase for your project.
 
 ## Creating a Firebase Project
@@ -80,14 +83,14 @@ service cloud.firestore {
 ```
 
 2. Deploy the rules:
-```bash
+```shell
 yarn deploy-rules
 ```
 
 ## Testing Firebase Setup
 
 1. Start development server:
-```bash
+```shell
 yarn dev
 ```
 

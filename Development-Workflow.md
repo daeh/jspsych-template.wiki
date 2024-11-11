@@ -1,11 +1,14 @@
 # Development Workflow
 
+> [!WARNING]  
+> This section is under construction. Some of this information is out of date with the latest release of the template. Use with caution.
+
 This guide covers the day-to-day development process for your experiment.
 
 ## Local Development
 
 ### Starting Development Server
-```bash
+```shell
 yarn dev
 ```
 This starts a Vite development server with hot module replacement (HMR).
@@ -53,19 +56,19 @@ const mock = true   // Uses mock database instead of Firestore
 
 ### Code Formatting
 Format code using ESLint and Prettier:
-```bash
+```shell
 yarn lint
 ```
 
 ### Building for Production
 Create production build:
-```bash
+```shell
 yarn build
 ```
 
 ### Type Checking
 Run TypeScript compiler:
-```bash
+```shell
 tsc --project tsconfig.json --noEmit
 ```
 

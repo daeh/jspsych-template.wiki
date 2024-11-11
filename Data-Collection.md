@@ -1,5 +1,8 @@
 # Data Collection
 
+> [!WARNING]  
+> This section is under construction. Some of this information is out of date with the latest release of the template. Use with caution.
+
 This guide covers integrating with Prolific and retrieving experimental data.
 
 ## Prolific Integration
@@ -70,7 +73,7 @@ match /expData/{uid} {
    - Save JSON file securely
 
 2. Run retrieval script:
-```bash
+```shell
 python retrieve_data.py \
     --cred "path/to/firebase-adminsdk.json" \
     --out "path/to/output" \

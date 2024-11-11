@@ -1,5 +1,8 @@
 # Tutorial: Firebase Setup
 
+> [!WARNING]  
+> This section is under construction. Some of this information is out of date with the latest release of the template. Use with caution.
+
 This guide walks through creating and configuring your Firebase project step by step.
 
 ## Creating a Firebase Project

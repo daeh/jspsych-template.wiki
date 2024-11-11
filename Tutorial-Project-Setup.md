@@ -1,45 +1,50 @@
 # Tutorial: Project Setup
 
+> [!WARNING]  
+> This section is under construction. Some of this information is out of date with the latest release of the template. Use with caution.
+
 This guide walks through setting up your local development environment.
 
 ## Initialize Project
 
 1. Create and enter project directory:
-```bash
+```shell
 mkdir exampleproj
 cd exampleproj
 ```
 
-2. Initialize npm package:
-```bash
-npm init
+2. Initialize project:
+```shell
+corepack enable
+yarn init -2
+yarn set version stable
 ```
 Accept the defaults by pressing enter until finished.
 
 ## Install Dependencies
 
 1. Install Firebase tools locally:
-```bash
-npm install --save-dev firebase-tools
+```shell
+yarn add --dev firebase-tools
 ```
-Alternatively, you can install globally:
-```bash
+<!-- Alternatively, you can install globally:
+```shell
 npm install -g firebase-tools
-```
+``` -->
 
 2. Login to Firebase:
-```bash
-npx firebase login
+```shell
+yarn firebase login
 ```
 
 3. Enable web frameworks support:
-```bash
-npx firebase experiments:enable webframeworks
+```shell
+yarn firebase experiments:enable webframeworks
 ```
 
 4. Initialize Firebase project:
-```bash
-npx firebase init
+```shell
+yarn firebase init
 ```
 
 5. Select these options when prompted:
@@ -63,19 +68,19 @@ npx firebase init
 ## Install Additional Dependencies
 
 1. Enter the hosting directory:
-```bash
+```shell
 cd hosting
 ```
 
 2. Install essential dependencies:
-```bash
-npm install --save-dev typescript vite
-npm install firebase
+```shell
+yarn add --dev typescript vite
+yarn add firebase
 ```
 
 3. Install development packages:
-```bash
-npm install --save-dev "@typescript-eslint/eslint-plugin" autoprefixer browserslist-to-esbuild eslint-plugin-import postcss tailwindcss vite-plugin-html
+```shell
+yarn add --dev "@typescript-eslint/eslint-plugin" autoprefixer browserslist-to-esbuild eslint-plugin-import postcss tailwindcss vite-plugin-html
 ```
 
 ## Next Steps
