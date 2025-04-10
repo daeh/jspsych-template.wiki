@@ -21,7 +21,7 @@ This template combines several key technologies to create a robust development e
 4. Build your experiment using jsPsych
 5. Set up Firebase project and Firestore database
 6. Add Firebase credentials to `creds.ts`
-7. Test with Firestore by continuing to use the mock database (`simulateMockDatabase = true`) for development
+7. Test with Firestore by setting `simulateMockDatabase = false`
 8. When ready, deploy to Firebase
 9. Test data collection and retrieval in production
 10. Set up Prolific study and add completion code to `creds.ts`

@@ -69,7 +69,7 @@ export const simulateMockDatabase: boolean = true
 - Enabled by default (`simulateMockDatabase = true`)
 - Allows development without Firebase setup
 - Mimics Firestore functionality
-- Can be disabled to test with real Firestore (`simulateMockDatabase = false`)
+- Can be disabled to use the real Firestore Database (`simulateMockDatabase = false`)
 
 ### URL Parameters
 
@@ -178,7 +178,7 @@ yarn lint:prod
 
    ```typescript
    import jsPsychNewPlugin from '@jspsych/plugin-[name]'
-
+   
    // Add to timeline
    timeline.push({
      type: jsPsychNewPlugin,
