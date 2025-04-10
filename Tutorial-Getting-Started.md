@@ -36,18 +36,22 @@ If you're experienced with web development, follow these quick steps:
 Follow these steps in order for a comprehensive walkthrough:
 
 1. **Installation**
+
    - Begin with the [[Installation]] guide to set up your environment
    - Install the required tools and fork the template
 
 2. **Development**
+
    - Follow the [[Development Workflow]] to understand the project structure
    - Learn how to customize the experiment and work with jsPsych
 
 3. **Firebase Setup**
+
    - When you're ready to deploy, complete the [[Firebase Setup]] steps
    - Create a Firebase project and configure Firestore
 
 4. **Deployment**
+
    - Use the [[Deployment Guide]] to deploy your experiment
    - Learn about version tracking and monitoring
 

@@ -32,10 +32,12 @@ Firebase is a platform developed by Google that provides various services to hel
 2. Click **Create Database**
 
 3. Choose security rules:
+
    - Select **Start in production mode**
    - This is secure since we'll define our own rules later
 
 4. Choose your database location/region:
+
    - Select the region closest to your participants
    - Click **Enable**
 
@@ -66,10 +68,11 @@ Firebase is a platform developed by Google that provides various services to hel
    ![Web Config](../assets-readme/image-20231020133910205.png)
 
 3. Register your app:
+
    - Enter an app nickname (e.g., "My jsPsych Experiment")
    - Check "**Also set up Firebase Hosting**"
    - Click **Register app**
-   ![Register App](../assets-readme/image-20231022232850878.png)
+     ![Register App](../assets-readme/image-20231022232850878.png)
 
 4. You'll see steps for adding Firebase to your web app. Look for the `firebaseConfig` object:
    ![Firebase Config](../assets-readme/image-20231022233147727.png)
@@ -85,13 +88,13 @@ Firebase is a platform developed by Google that provides various services to hel
 3. Replace the `firebaseCred` object with your copied configuration:
    ```typescript
    export const firebaseCred: FirebaseOptions = {
-     apiKey: "your-api-key",
-     authDomain: "your-project-id.firebaseapp.com",
-     projectId: "your-project-id",
-     storageBucket: "your-project-id.appspot.com",
-     messagingSenderId: "your-sender-id",
-     appId: "your-app-id",
-     measurementId: "your-measurement-id" // if present
+     apiKey: 'your-api-key',
+     authDomain: 'your-project-id.firebaseapp.com',
+     projectId: 'your-project-id',
+     storageBucket: 'your-project-id.appspot.com',
+     messagingSenderId: 'your-sender-id',
+     appId: 'your-app-id',
+     measurementId: 'your-measurement-id', // if present
    }
    ```
 
@@ -100,6 +103,7 @@ Firebase is a platform developed by Google that provides various services to hel
 1. In your terminal, navigate to your project directory
 
 2. Deploy the Firestore security rules (these are already defined in the template):
+
    ```shell
    yarn deploy-rules
    ```
@@ -111,6 +115,7 @@ Firebase is a platform developed by Google that provides various services to hel
 ## Testing Your Firebase Setup
 
 1. Continue using the mock database for local development:
+
    - Keep `simulateMockDatabase = true` in `appConfig.ts`
 
 2. When you're ready to test with the real Firestore:

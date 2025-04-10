@@ -9,6 +9,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Error messages like `Cannot find module '@jspsych/plugin-xyz'` or other import errors.
 
 **Solutions**:
+
 1. Check that the package is installed:
    ```shell
    yarn list @jspsych/plugin-xyz
@@ -24,6 +25,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Changes to your code aren't reflected in the browser.
 
 **Solutions**:
+
 1. Check the terminal for errors
 2. Try a hard refresh (Ctrl+F5 or Cmd+Shift+R)
 3. Clear browser cache
@@ -37,6 +39,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: TypeScript compilation errors preventing development.
 
 **Solutions**:
+
 1. Check error messages carefully - they often tell you exactly what's wrong
 2. Ensure you're using the correct types for jsPsych elements
 3. For quick testing, you can use type assertions or `// @ts-ignore` comments (but fix properly later)
@@ -49,6 +52,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Error messages about authentication or unauthorized access.
 
 **Solutions**:
+
 1. Verify your Firebase configuration in `creds.ts` matches your Firebase project
 2. Check that Anonymous Authentication is enabled in Firebase
 3. Ensure Firestore rules are properly deployed:
@@ -62,6 +66,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Experiment runs, but data isn't appearing in Firestore.
 
 **Solutions**:
+
 1. Verify `simulateMockDatabase = false` in `appConfig.ts`
 2. Check browser console for error messages
 3. Ensure Firestore security rules allow writes:
@@ -78,6 +83,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Errors about exceeding Firebase quotas.
 
 **Solutions**:
+
 1. Check your Firebase usage in the Firebase Console
 2. Consider upgrading from the Spark (free) plan to Blaze (pay as you go)
 3. Optimize your writes to reduce database operations
@@ -90,6 +96,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: `yarn release` or `yarn deploy` fails.
 
 **Solutions**:
+
 1. Check that you're logged into Firebase:
    ```shell
    yarn firebase login
@@ -109,6 +116,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Version number or git hash not updating in deployed app.
 
 **Solutions**:
+
 1. Make sure you're using `yarn release` instead of manual deployment
 2. Verify git is properly initialized and you have a clean working directory
 3. Check for build warnings that might indicate injection failures
@@ -120,6 +128,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Experiment gets stuck or doesn't move to the next trial.
 
 **Solutions**:
+
 1. Check for missing event handlers or callbacks
 2. Verify that your timeline is properly constructed
 3. Check for infinite loops or conditions that never resolve
@@ -130,6 +139,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Stimulus presentation or response timing seems off.
 
 **Solutions**:
+
 1. Remember that JavaScript timing is not perfect for millisecond precision
 2. Use `performance.now()` instead of `Date.now()` for more precise timing
 3. Minimize browser load by closing other tabs and applications
@@ -140,6 +150,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Images, audio, or video don't appear in the experiment.
 
 **Solutions**:
+
 1. Use the preload plugin to ensure media is loaded before needed:
    ```javascript
    const preload = {
@@ -159,6 +170,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Experiment works in one browser but not another.
 
 **Solutions**:
+
 1. Test in multiple browsers (Chrome, Firefox, Safari, Edge)
 2. Use feature detection rather than browser detection
 3. Consider using polyfills for newer JavaScript features
@@ -169,6 +181,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Experiment doesn't work correctly on mobile devices.
 
 **Solutions**:
+
 1. Use responsive design with Tailwind's responsive utilities
 2. Test on different screen sizes using browser developer tools
 3. Consider touch interactions vs. keyboard/mouse interactions
@@ -181,6 +194,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: Unable to retrieve data using the Python script.
 
 **Solutions**:
+
 1. Verify your Firebase Admin SDK credentials are correct
 2. Check that you have sufficient permissions
 3. Ensure you're targeting the correct collection names
@@ -197,6 +211,7 @@ This guide addresses common issues you might encounter when developing, testing,
 **Problem**: The `retrieve_data.py` script fails with errors.
 
 **Solutions**:
+
 1. Ensure Python 3.6+ is installed
 2. Verify Firebase Admin SDK is installed:
    ```shell

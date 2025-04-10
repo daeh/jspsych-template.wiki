@@ -33,6 +33,7 @@ export const contactInfo: Record<'name' | 'email', string> = {
 ```
 
 These settings determine:
+
 - Whether to show debug information in the console
 - Whether to use the mock database or real Firestore
 - Contact information displayed to participants
@@ -45,6 +46,7 @@ The application can be controlled via URL parameters, which override the setting
 - `?mock=true` or `?mock=false` - Override mock database setting
 
 For example:
+
 - `http://localhost:5173/?debug=true&mock=false` - Enable debugging but use real Firestore
 - `https://your-app.web.app/?debug=false` - Disable debugging on a deployed app
 
@@ -61,6 +63,7 @@ yarn build:prod
 ```
 
 These affect:
+
 - Code optimization level
 - Source maps
 - Type checking strictness
@@ -74,6 +77,7 @@ The `NODE_ENV` environment variable is set automatically by the build scripts:
 - `NODE_ENV=production` for production
 
 This affects:
+
 - Bundler behavior
 - Library optimizations
 - React's behavior (if you add React)
@@ -85,12 +89,14 @@ This affects:
 Optimal for active development with rapid iteration:
 
 1. Configure `appConfig.ts`:
+
    ```typescript
    export const debuggingMode = true
    export const simulateMockDatabase = true
    ```
 
 2. Use the development server:
+
    ```shell
    yarn dev
    ```
@@ -107,12 +113,14 @@ For testing with real Firebase services:
 1. Complete the Firebase setup as described in [[Firebase Setup]]
 
 2. Configure `appConfig.ts` or use URL parameters:
+
    ```typescript
    export const debuggingMode = true
    export const simulateMockDatabase = false
    ```
 
 3. Run the development server:
+
    ```shell
    yarn dev
    ```
@@ -129,11 +137,13 @@ For collecting real participant data:
 1. Ensure Firebase is fully configured
 
 2. For final deployment, build and deploy:
+
    ```shell
    yarn release
    ```
 
 3. The release script:
+
    - Increases version number
    - Creates a git commit
    - Builds with `NODE_ENV=production`
@@ -149,14 +159,15 @@ For collecting real participant data:
 
 The template automatically uses different Firestore collections depending on the environment:
 
-| Collection Name | Environment | Description |
-|----------------|-------------|-------------|
-| `exptData` | Production | Participant data in production |
-| `exptData-dbug` | Development/Testing | Test data with debugging enabled |
-| `sharedData` | Production | Shared experiment configuration |
-| `sharedData-dbug` | Development/Testing | Test shared configuration |
+| Collection Name   | Environment         | Description                      |
+| ----------------- | ------------------- | -------------------------------- |
+| `exptData`        | Production          | Participant data in production   |
+| `exptData-dbug`   | Development/Testing | Test data with debugging enabled |
+| `sharedData`      | Production          | Shared experiment configuration  |
+| `sharedData-dbug` | Development/Testing | Test shared configuration        |
 
 This separation ensures that:
+
 - Development data doesn't contaminate production data
 - You can freely test without affecting real participants
 - You can easily identify which data came from which environment
@@ -183,9 +194,9 @@ export function debugging(): boolean {
   if (definitelyLive()) {
     return false
   }
-  
+
   const urlParameters = getURLParams()
-  
+
   if (Object.hasOwn(urlParameters, 'debug')) {
     try {
       const val = urlParameters.debug.toLowerCase()
@@ -223,6 +234,7 @@ For more complex research projects, you might want separate Firebase projects fo
 1. Create separate Firebase projects (e.g., "my-experiment-dev" and "my-experiment-prod")
 
 2. Initialize multiple targets in `.firebaserc`:
+
    ```json
    {
      "projects": {
@@ -234,6 +246,7 @@ For more complex research projects, you might want separate Firebase projects fo
    ```
 
 3. Create environment-specific credential files:
+
    - `creds.dev.ts`
    - `creds.prod.ts`
 
@@ -259,31 +272,35 @@ yarn deploy
 
 ## URL Parameter Reference
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `debug` | boolean | Enable/disable debug mode |
-| `mock` | boolean | Use mock database instead of Firestore |
-| `PROLIFIC_PID` | string | Prolific participant ID |
-| `STUDY_ID` | string | Prolific study ID |
-| `SESSION_ID` | string | Prolific session ID |
+| Parameter      | Type    | Description                            |
+| -------------- | ------- | -------------------------------------- |
+| `debug`        | boolean | Enable/disable debug mode              |
+| `mock`         | boolean | Use mock database instead of Firestore |
+| `PROLIFIC_PID` | string  | Prolific participant ID                |
+| `STUDY_ID`     | string  | Prolific study ID                      |
+| `SESSION_ID`   | string  | Prolific session ID                    |
 
 ## Best Practices
 
 1. **Develop Locally First**:
+
    - Use `simulateMockDatabase = true` while building your experiment
    - Only switch to Firestore when your experiment is stable
 
 2. **Test in All Environments**:
+
    - Test with the mock database
    - Test with Firestore in debug mode
    - Test the production build before final deployment
 
 3. **Use Version Control**:
+
    - Commit changes between major environment transitions
    - Use the release script for production deployments
    - Tag important releases in git
 
 4. **Guard Sensitive Operations**:
+
    - Use environment checks for sensitive operations
    - Never expose admin credentials in the client
    - Use Firestore security rules as a defense in depth

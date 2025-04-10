@@ -7,11 +7,13 @@ This guide covers deploying your experiment to Firebase Hosting. The deployment 
 Before deploying, verify the following:
 
 1. **Code Quality**
+
    - Run `yarn lint` to format code and check for errors
    - Fix any TypeScript errors or ESLint warnings
    - Remove any development-only `console.log` statements
 
 2. **Firebase Configuration**
+
    - Verify you've completed the [[Firebase Setup]] steps
    - Check that `firebaseCred` in `creds.ts` contains your Firebase credentials
    - Ensure Firestore security rules are deployed with `yarn deploy-rules`
@@ -43,6 +45,7 @@ This approach ensures that the exact code version used for each participant is t
 ### Version Tracking
 
 Each participant's data includes:
+
 - The version number from `package.json`
 - The git commit hash
 - A timestamp
@@ -54,6 +57,7 @@ This makes your research reproducible by allowing you to identify exactly which 
 If you prefer to deploy manually without the release script:
 
 1. Build the project:
+
    ```shell
    yarn build:prod
    ```
@@ -120,10 +124,11 @@ For more complex research projects, you might want separate development and prod
 1. Create separate Firebase projects (e.g., "my-experiment-dev" and "my-experiment-prod")
 2. Use `.firebaserc` to manage multiple project targets
 3. Deploy to different environments as needed:
+
    ```shell
    firebase use dev
    yarn deploy
-   
+
    firebase use prod
    yarn deploy
    ```

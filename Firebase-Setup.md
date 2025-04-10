@@ -35,6 +35,7 @@ This guide walks you through setting up Firebase for your project. This step is 
 ## Getting Firebase Web Credentials
 
 1. Register your web application:
+
    - Go to Project Settings (gear icon in the top left)
    - In the "Your apps" section, click the web icon (`</>`)
    - Enter a nickname for your app (e.g., "My Experiment")
@@ -42,37 +43,42 @@ This guide walks you through setting up Firebase for your project. This step is 
    - Click "Register app"
 
 2. Copy the Firebase configuration:
+
    - You'll see a configuration object that looks like:
+
    ```javascript
    const firebaseConfig = {
-     apiKey: "your-api-key",
-     authDomain: "your-project-id.firebaseapp.com",
-     projectId: "your-project-id",
-     storageBucket: "your-project-id.appspot.com",
-     messagingSenderId: "your-sender-id",
-     appId: "your-app-id",
-     measurementId: "your-measurement-id" // if you enabled Analytics
-   };
+     apiKey: 'your-api-key',
+     authDomain: 'your-project-id.firebaseapp.com',
+     projectId: 'your-project-id',
+     storageBucket: 'your-project-id.appspot.com',
+     messagingSenderId: 'your-sender-id',
+     appId: 'your-app-id',
+     measurementId: 'your-measurement-id', // if you enabled Analytics
+   }
    ```
+
    - Copy this configuration
 
 3. Update your project credentials:
+
    - Open `hosting/src/creds.ts` in your project
    - Replace the `firebaseCred` object with your copied configuration
    - The file should look like:
+
    ```typescript
    import type { FirebaseOptions } from 'firebase/app'
-   
+
    export const firebaseCred: FirebaseOptions = {
-     apiKey: "your-api-key",
-     authDomain: "your-project-id.firebaseapp.com",
-     projectId: "your-project-id",
-     storageBucket: "your-project-id.appspot.com",
-     messagingSenderId: "your-sender-id",
-     appId: "your-app-id",
-     measurementId: "your-measurement-id" // if you enabled Analytics
+     apiKey: 'your-api-key',
+     authDomain: 'your-project-id.firebaseapp.com',
+     projectId: 'your-project-id',
+     storageBucket: 'your-project-id.appspot.com',
+     messagingSenderId: 'your-sender-id',
+     appId: 'your-app-id',
+     measurementId: 'your-measurement-id', // if you enabled Analytics
    }
-   
+
    export const prolificCompletionCode: string = 'REPLACE-WITH-YOURS'
    ```
 
@@ -81,6 +87,7 @@ This guide walks you through setting up Firebase for your project. This step is 
 The template comes with Firestore security rules already configured in `firestore.rules`. These rules control access to your database.
 
 1. Review the default rules in `firestore.rules`:
+
    ```
    rules_version = '2';
 
@@ -110,15 +117,17 @@ The template comes with Firestore security rules already configured in `firestor
 ## Initializing Firebase Tools
 
 1. Login to Firebase CLI:
+
    ```shell
    yarn firebase login
    ```
 
 2. Initialize Firebase in your project:
+
    ```shell
    yarn firebase init
    ```
-   
+
    - Select "Firestore" and "Hosting" features
    - Choose your project from the list
    - Accept the default Firestore rules file (`firestore.rules`)
@@ -129,6 +138,7 @@ The template comes with Firestore security rules already configured in `firestor
 ## Testing Firebase Setup
 
 1. Continue using the mock database for local development:
+
    - Keep `simulateMockDatabase = true` in `appConfig.ts`
    - This uses the mock database adapter, which mimics Firestore functionality
 

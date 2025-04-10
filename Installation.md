@@ -36,6 +36,7 @@ npm install -g corepack
 ## Fork the Template
 
 1. Fork the template repository:
+
    - Go to the template repository
    - Click `Use this template`
    - Select `Create a new repository`
@@ -64,11 +65,13 @@ yarn install
 ### VS Code Setup (Recommended)
 
 1. Open the workspace:
+
    - Open VS Code
    - File > Open Workspace from File...
    - Select `VSCodeProject.code-workspace`
 
 2. Install the recommended extensions:
+
    - When you open the workspace file for the first time, VS Code will prompt you to install the recommended extensions:
      - ESLint (`dbaeumer.vscode-eslint`)
      - Prettier (`esbenp.prettier-vscode`)
@@ -82,6 +85,7 @@ yarn install
 ## Verifying Installation
 
 1. Start the development server:
+
    ```shell
    yarn dev
    ```

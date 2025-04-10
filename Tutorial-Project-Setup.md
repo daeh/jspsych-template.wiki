@@ -7,11 +7,13 @@ This tutorial provides detailed steps for setting up your project after forking 
 If you haven't forked and installed the template yet, follow these steps:
 
 1. Fork the template repository:
+
    - Go to the template repository
    - Click `Use this template`
    - Select `Create a new repository`
 
 2. Clone your fork:
+
    ```shell
    git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git my-experiment
    cd my-experiment
@@ -31,6 +33,7 @@ If you haven't forked and installed the template yet, follow these steps:
 1. Open `hosting/src/appConfig.ts` in your editor
 
 2. Update the contact information:
+
    ```typescript
    export const contactInfo: Record<'name' | 'email', string> = {
      name: 'Your Name',
@@ -57,6 +60,7 @@ This serves as a working example that you can modify for your own experiment.
 ## Running Your Experiment Locally
 
 1. Start the development server:
+
    ```shell
    yarn dev
    ```
@@ -74,6 +78,7 @@ This serves as a working example that you can modify for your own experiment.
 The template comes with a mock database adapter that mimics Firestore functionality without requiring a Firebase project. This is enabled by default with `simulateMockDatabase = true`.
 
 Benefits of the mock database:
+
 - No need to set up Firebase immediately
 - Faster development iteration
 - Data visible in the Debug Panel
@@ -97,6 +102,7 @@ Let's make a simple change to the experiment to get you started:
 1. Open `hosting/src/experiment.ts`
 
 2. Find the welcome message (around line 124):
+
    ```typescript
    const welcome = {
      type: jsPsychHtmlKeyboardResponse,
@@ -105,6 +111,7 @@ Let's make a simple change to the experiment to get you started:
    ```
 
 3. Change the welcome message to something personalized:
+
    ```typescript
    const welcome = {
      type: jsPsychHtmlKeyboardResponse,
@@ -119,8 +126,9 @@ Let's make a simple change to the experiment to get you started:
 The template uses Tailwind CSS for styling. Here's how to use it:
 
 1. Tailwind utility classes can be used directly in HTML:
+
    ```html
-   <div class="flex justify-center items-center p-4 bg-gray-100 rounded-lg">
+   <div class="flex items-center justify-center rounded-lg bg-gray-100 p-4">
      <p class="text-2xl font-bold text-blue-600">Styled content</p>
    </div>
    ```
@@ -138,6 +146,7 @@ When you're ready to test with Firebase and deploy:
 2. Update `hosting/src/creds.ts` with your Firebase configuration
 
 3. Add your Prolific completion code if you're using Prolific:
+
    ```typescript
    export const prolificCompletionCode: string = 'YOUR-CODE-HERE'
    ```

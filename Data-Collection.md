@@ -10,11 +10,13 @@ This guide covers integrating with Prolific for participant recruitment and retr
 
 1. Create an account on Prolific if you don't have one
 2. Create a new study:
+
    - Go to the Prolific researcher dashboard
    - Click "New Study"
    - Fill in study details, compensation, etc.
 
 3. Configure URL parameters to pass Prolific IDs to your experiment:
+
    - In the "Study Link" section, add your Firebase URL (e.g., `https://your-project.web.app`)
    - Enable "I'll use URL parameters"
    - Check the boxes for the parameters you want to include:
@@ -49,10 +51,12 @@ When running in development mode (`debuggingMode = true`), the completion flow i
 The template stores data in Firestore using the following structure:
 
 ### Production Data Collections
+
 - `exptData/{uid}` - Main experimental data
 - `sharedData/{docId}` - Shared experiment configuration
 
 ### Development Data Collections (with `-dbug` suffix)
+
 - `exptData-dbug/{uid}` - Development experimental data
 - `sharedData-dbug/{docId}` - Development shared configuration
 
@@ -69,30 +73,30 @@ Each participant's record typically includes:
   "prolificPId": "prolific-participant-id",
   "prolificStudyId": "prolific-study-id",
   "prolificSessionId": "prolific-session-id",
-  
+
   // Version information
   "version": "1.0.0",
   "gitHash": "git-commit-hash",
-  
+
   // Experiment metadata
   "dateInit": Timestamp,
   "dataComplete": Timestamp,
   "debug": false,
-  
+
   // Client information
   "clientInfo": {
     "browser": { /* browser details */ },
     "os": { /* OS details */ },
     "windowSize": { /* screen dimensions */ }
   },
-  
+
   // Trial data
   "trials": [
     { /* trial 1 data */ },
     { /* trial 2 data */ },
     // ...
   ],
-  
+
   // May contain partial data
   "trialsPartial": [
     { /* incrementally saved trial data */ }
@@ -132,11 +136,13 @@ python scripts/retrieve_data.py \
 ```
 
 Parameters:
+
 - `--cred`: Path to your Firebase admin credentials
 - `--out`: Directory where data should be saved (will be created)
 - `--collection`: Firestore collections to download
 
 For development data, use:
+
 ```shell
 python scripts/retrieve_data.py \
     --cred "path/to/firebase-adminsdk.json" \

@@ -14,7 +14,7 @@ jspsych-template/
 │   │   ├── creds.ts            # Firebase credentials
 │   │   ├── experiment.ts       # jsPsych experiment definition
 │   │   ├── globalVariables.ts  # Global settings and utilities
-│   │   ├── main.ts             # Entry point 
+│   │   ├── main.ts             # Entry point
 │   │   ├── images/             # Experiment images
 │   │   ├── lib/                # Helper libraries
 │   │   │   ├── databaseAdapterFirestore.ts  # Real database adapter
@@ -98,31 +98,33 @@ The template uses [jsPsych](https://www.jspsych.org/), a JavaScript library for 
 The main experiment is defined in `experiment.ts`. It follows this pattern:
 
 1. Initialize jsPsych with event handlers:
+
    ```typescript
    const jsPsych = initJsPsych({
-     on_data_update: function(data) {
+     on_data_update: function (data) {
        // Save data incrementally
      },
-     on_finish: function(data) {
+     on_finish: function (data) {
        // Save complete dataset
-     }
-   });
+     },
+   })
    ```
 
 2. Define the timeline of trials:
+
    ```typescript
-   const timeline = [];
-   
+   const timeline = []
+
    // Add trials to the timeline
    timeline.push({
      type: jsPsychHtmlKeyboardResponse,
-     stimulus: 'Welcome to the experiment!'
-   });
+     stimulus: 'Welcome to the experiment!',
+   })
    ```
 
 3. Run the experiment:
    ```typescript
-   await jsPsych.run(timeline);
+   await jsPsych.run(timeline)
    ```
 
 ### Saving Data
@@ -145,6 +147,7 @@ yarn lint:dry
 ```
 
 This runs:
+
 - Prettier for code formatting
 - ESLint for code quality
 - TypeScript for type checking
@@ -166,19 +169,21 @@ yarn lint:prod
 ### Adding New jsPsych Plugins
 
 1. Install the plugin:
+
    ```shell
    yarn add @jspsych/plugin-[name]
    ```
 
 2. Import and use in `experiment.ts`:
+
    ```typescript
    import jsPsychNewPlugin from '@jspsych/plugin-[name]'
-   
+
    // Add to timeline
    timeline.push({
      type: jsPsychNewPlugin,
      // plugin parameters
-   });
+   })
    ```
 
 ### Adding Custom Stimuli
@@ -194,9 +199,7 @@ yarn lint:prod
 1. Edit the CSS in `hosting/src/styles/main.css`
 2. Use Tailwind CSS utility classes in your HTML:
    ```html
-   <div class="text-xl font-bold text-blue-500">
-     Styled content
-   </div>
+   <div class="text-xl font-bold text-blue-500">Styled content</div>
    ```
 
 ## Testing Your Experiment
@@ -204,6 +207,7 @@ yarn lint:prod
 ### Local Testing
 
 1. Run the development server:
+
    ```shell
    yarn dev
    ```
@@ -217,6 +221,7 @@ yarn lint:prod
 ### Cross-Browser Testing
 
 Test your experiment in multiple browsers before deployment:
+
 - Chrome (primary development browser)
 - Firefox
 - Safari
