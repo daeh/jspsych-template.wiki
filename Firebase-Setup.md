@@ -39,6 +39,7 @@ This guide walks you through setting up Firebase for your project.
 ## Firebase Configuration
 
 1. Get your web credentials:
+
    - Go to Project Settings (gear icon)
    - Click web icon (`</>`)
    - Register your app with a nickname
@@ -47,20 +48,22 @@ This guide walks you through setting up Firebase for your project.
 2. Create configuration file:
    - Create `src/firebaseConfig.ts`
    - Add this code:
+
 ```typescript
 export const firebaseConfig = {
-  apiKey: "your-api-key",
-  authDomain: "your-domain",
-  projectId: "your-project-id",
-  storageBucket: "your-bucket",
-  messagingSenderId: "your-sender-id",
-  appId: "your-app-id"
-};
+  apiKey: 'your-api-key',
+  authDomain: 'your-domain',
+  projectId: 'your-project-id',
+  storageBucket: 'your-bucket',
+  messagingSenderId: 'your-sender-id',
+  appId: 'your-app-id',
+}
 ```
 
 ## Deploying Firestore Rules
 
 1. Update `firestore.rules`:
+
 ```txt
 rules_version = '2';
 
@@ -83,6 +86,7 @@ service cloud.firestore {
 ```
 
 2. Deploy the rules:
+
 ```shell
 yarn deploy-rules
 ```
@@ -90,6 +94,7 @@ yarn deploy-rules
 ## Testing Firebase Setup
 
 1. Start development server:
+
 ```shell
 yarn dev
 ```

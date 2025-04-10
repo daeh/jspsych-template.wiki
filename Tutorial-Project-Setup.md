@@ -8,46 +8,55 @@ This guide walks through setting up your local development environment.
 ## Initialize Project
 
 1. Create and enter project directory:
+
 ```shell
 mkdir exampleproj
 cd exampleproj
 ```
 
 2. Initialize project:
+
 ```shell
 corepack enable
 yarn init -2
 yarn set version stable
 ```
+
 Accept the defaults by pressing enter until finished.
 
 ## Install Dependencies
 
 1. Install Firebase tools locally:
+
 ```shell
 yarn add --dev firebase-tools
 ```
+
 <!-- Alternatively, you can install globally:
 ```shell
 npm install -g firebase-tools
 ``` -->
 
 2. Login to Firebase:
+
 ```shell
 yarn firebase login
 ```
 
 3. Enable web frameworks support:
+
 ```shell
 yarn firebase experiments:enable webframeworks
 ```
 
 4. Initialize Firebase project:
+
 ```shell
 yarn firebase init
 ```
 
 5. Select these options when prompted:
+
 ```
 ◉ Firestore: Configure security rules and indexes files for Firestore
 ◉ Hosting: Configure files for Firebase Hosting
@@ -68,17 +77,20 @@ yarn firebase init
 ## Install Additional Dependencies
 
 1. Enter the hosting directory:
+
 ```shell
 cd hosting
 ```
 
 2. Install essential dependencies:
+
 ```shell
 yarn add --dev typescript vite
 yarn add firebase
 ```
 
 3. Install development packages:
+
 ```shell
 yarn add --dev "@typescript-eslint/eslint-plugin" autoprefixer browserslist-to-esbuild eslint-plugin-import postcss tailwindcss vite-plugin-html
 ```

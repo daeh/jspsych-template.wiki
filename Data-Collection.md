@@ -20,16 +20,18 @@ This guide covers integrating with Prolific and retrieving experimental data.
 ### Configuration
 
 1. Add completion code in `creds.ts`:
+
 ```typescript
-const prolificCompletionCode = "YOUR-CODE";
+const prolificCompletionCode = 'YOUR-CODE'
 ```
 
 2. Verify URL parameter handling in your code:
+
 ```typescript
-const urlParams = new URLSearchParams(window.location.search);
-const prolificPID = urlParams.get('PROLIFIC_PID');
-const studyID = urlParams.get('STUDY_ID');
-const sessionID = urlParams.get('SESSION_ID');
+const urlParams = new URLSearchParams(window.location.search)
+const prolificPID = urlParams.get('PROLIFIC_PID')
+const studyID = urlParams.get('STUDY_ID')
+const sessionID = urlParams.get('SESSION_ID')
 ```
 
 ## Data Storage
@@ -37,6 +39,7 @@ const sessionID = urlParams.get('SESSION_ID');
 ### Data Structure
 
 The template uses three Firestore collections:
+
 - `exptData`: Main experimental data
   ```typescript
   {
@@ -55,6 +58,7 @@ The template uses three Firestore collections:
 ### Security Rules
 
 Default Firestore rules:
+
 ```text
 match /expData/{uid} {
     allow read: if true;
@@ -67,12 +71,14 @@ match /expData/{uid} {
 ### Using the Retrieval Script
 
 1. Generate Firebase Admin credentials:
+
    - Go to Firebase Console
    - Project Settings > Service Accounts
    - Generate New Private Key
    - Save JSON file securely
 
 2. Run retrieval script:
+
 ```shell
 python retrieve_data.py \
     --cred "path/to/firebase-adminsdk.json" \
@@ -83,6 +89,7 @@ python retrieve_data.py \
 ### Data Format
 
 Retrieved data structure:
+
 ```json
 {
   "participant_id": {
@@ -111,11 +118,13 @@ Retrieved data structure:
 ### Best Practices
 
 1. Secure credential storage:
+
    - Never commit credentials to git
    - Use encrypted storage for admin SDK key
    - Limit access to production data
 
 2. Data backup:
+
    - Regular exports
    - Version control for analysis scripts
    - Secure backup storage
@@ -138,10 +147,10 @@ def load_experiment_data(cred_path):
     cred = credentials.Certificate(cred_path)
     firebase_admin.initialize_app(cred)
     db = firestore.client()
-    
+
     # Get all documents from exptData collection
     docs = db.collection('exptData').stream()
-    
+
     # Convert to pandas DataFrame
     data = []
     for doc in docs:
@@ -154,7 +163,7 @@ def load_experiment_data(cred_path):
                 **trial
             }
             data.append(trial_data)
-    
+
     return pd.DataFrame(data)
 ```
 

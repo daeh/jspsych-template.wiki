@@ -24,10 +24,12 @@ This guide walks through creating and configuring your Firebase project step by 
 ## Setting Up Firestore
 
 1. In the Firebase Console:
+
    - Click on **Cloud Firestore** (or **All products** > **Cloud Firestore**)
    - Click **Create Database**
 
 2. Choose settings:
+
    - Select "Start in production mode"
    - Choose your database location/region
 
@@ -37,6 +39,7 @@ This guide walks through creating and configuring your Firebase project step by 
 ## Configuring Authentication
 
 1. In Firebase Console:
+
    - Go to **Authentication**
    - Click **Get Started**
 
@@ -47,7 +50,7 @@ This guide walks through creating and configuring your Firebase project step by 
    - Click on **Anonymous**
    - Toggle to enable
    - Click **Save**
-   ![Anonymous Auth](assets-readme/image-20231022225551902.png)
+     ![Anonymous Auth](assets-readme/image-20231022225551902.png)
 
 ## Getting Configuration Details
 
@@ -57,10 +60,11 @@ This guide walks through creating and configuring your Firebase project step by 
    ![Web Config](assets-readme/image-20231020133910205.png)
 
 3. Register your app:
+
    - Enter app nickname
    - Check "Also set up Firebase Hosting"
    - Click **Register app**
-   ![Register App](assets-readme/image-20231022232850878.png)
+     ![Register App](assets-readme/image-20231022232850878.png)
 
 4. Copy your configuration:
    ![Firebase Config](assets-readme/image-20231022233147727.png)

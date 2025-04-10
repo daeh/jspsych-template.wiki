@@ -26,11 +26,13 @@ yarn release
 If you prefer to deploy manually:
 
 1. Build the project:
+
 ```shell
 yarn build
 ```
 
 2. Deploy to Firebase:
+
 ```shell
 yarn deploy
 ```
@@ -40,17 +42,20 @@ yarn deploy
 ### Git Workflow
 
 1. Create feature branch:
+
 ```shell
 git checkout -b feature/my-feature
 ```
 
 2. Make changes and commit:
+
 ```shell
 git add .
 git commit -m "Description of changes"
 ```
 
 3. Push changes:
+
 ```shell
 git push origin feature/my-feature
 ```
@@ -60,17 +65,20 @@ git push origin feature/my-feature
 ## Pre-deployment Checklist
 
 ### Code Quality
+
 - [ ] Run `yarn lint` to check formatting
 - [ ] Run TypeScript compiler
 - [ ] Remove any console.log statements
 - [ ] Check for unused imports
 
 ### Firebase Configuration
+
 - [ ] Update Firestore rules if needed
 - [ ] Verify Authentication settings
 - [ ] Check Firebase quotas and limits
 
 ### Testing
+
 - [ ] Test with production Firebase config
 - [ ] Verify data storage
 - [ ] Test Prolific integration
@@ -89,13 +97,17 @@ After deploying:
 ## Monitoring
 
 ### Firebase Console
+
 Monitor your deployment in Firebase Console:
+
 - Hosting tab for deployment status
 - Authentication tab for user activity
 - Firestore tab for database operations
 
 ### Analytics
+
 If enabled, check Google Analytics for:
+
 - User engagement
 - Error rates
 - Performance metrics
@@ -105,11 +117,13 @@ If enabled, check Google Analytics for:
 ### Common Deployment Issues
 
 1. **Build Failures**
+
    - Check build output
    - Verify dependencies
    - Check TypeScript errors
 
 2. **Firebase Errors**
+
    - Verify Firebase CLI login
    - Check project permissions
    - Validate firebase.json

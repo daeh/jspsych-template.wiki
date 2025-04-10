@@ -4,6 +4,7 @@
 > This section is under construction. Some of this information is out of date with the latest release of the template. Use with caution.
 
 This tutorial will walk you through creating a serverless experiment from scratch. We'll cover:
+
 - Setting up a Firebase project
 - Configuring Firestore database
 - Creating a basic web app with user input
@@ -12,6 +13,7 @@ This tutorial will walk you through creating a serverless experiment from scratc
 ## Prerequisites
 
 Before starting this tutorial, ensure you have:
+
 - Node.js and yarn installed
 - A Google account for Firebase
 - Basic familiarity with TypeScript/JavaScript
@@ -31,6 +33,7 @@ If you're experienced with Firebase and Node.js, you can follow these quick step
 1. Create Firebase project
 2. Enable Firestore and Anonymous Authentication
 3. Initialize local project:
+
 ```shell
 mkdir exampleproj
 
