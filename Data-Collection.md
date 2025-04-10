@@ -1,164 +1,202 @@
 # Data Collection
 
-> [!WARNING]  
-> This section is under construction. Some of this information is out of date with the latest release of the template. Use with caution.
-
-This guide covers integrating with Prolific and retrieving experimental data.
+This guide covers integrating with Prolific for participant recruitment and retrieving experimental data from Firestore.
 
 ## Prolific Integration
 
-### Setup
+[Prolific](https://www.prolific.co/) is a platform for recruiting participants for research studies. This template includes built-in support for Prolific integration.
 
-1. Create study on Prolific
-2. Configure URL parameters in Prolific:
-   - PROLIFIC_PID
-   - STUDY_ID
-   - SESSION_ID
+### Setting Up a Prolific Study
 
-![Prolific URL Parameters](assets-readme/Prolific_param.png)
+1. Create an account on Prolific if you don't have one
+2. Create a new study:
+   - Go to the Prolific researcher dashboard
+   - Click "New Study"
+   - Fill in study details, compensation, etc.
 
-### Configuration
+3. Configure URL parameters to pass Prolific IDs to your experiment:
+   - In the "Study Link" section, add your Firebase URL (e.g., `https://your-project.web.app`)
+   - Enable "I'll use URL parameters"
+   - Check the boxes for the parameters you want to include:
+     - `PROLIFIC_PID` (Participant ID)
+     - `STUDY_ID` (Study ID)
+     - `SESSION_ID` (Session ID)
 
-1. Add completion code in `creds.ts`:
-```typescript
-const prolificCompletionCode = "YOUR-CODE";
-```
+   ![Prolific URL Parameters](../assets-readme/Prolific_param.png)
 
-2. Verify URL parameter handling in your code:
-```typescript
-const urlParams = new URLSearchParams(window.location.search);
-const prolificPID = urlParams.get('PROLIFIC_PID');
-const studyID = urlParams.get('STUDY_ID');
-const sessionID = urlParams.get('SESSION_ID');
-```
+### Adding Prolific Completion Code
 
-## Data Storage
+1. On Prolific, generate a completion code for your study
+2. Add this code to your project:
+   - Open `hosting/src/creds.ts`
+   - Update the `prolificCompletionCode` value:
+   ```typescript
+   export const prolificCompletionCode: string = 'YOUR-COMPLETION-CODE'
+   ```
 
-### Data Structure
+### How Prolific Integration Works
 
-The template uses three Firestore collections:
-- `exptData`: Main experimental data
-  ```typescript
-  {
-    uid: string,
-    trials: Array<{
-      currentTrial: number,
-      response: string|number,
-      // ... other trial data
-    }>,
-    // ... metadata
-  }
-  ```
-- `userData`: User-specific data
-- `sharedData`: Shared experiment configuration
+The template automatically:
 
-### Security Rules
+1. Captures Prolific parameters from the URL and stores them with participant data
+2. Shows the completion code to participants at the end of the experiment
+3. Redirects participants back to Prolific
 
-Default Firestore rules:
-```text
-match /expData/{uid} {
-    allow read: if true;
-    allow write: if request.auth.uid == uid;
+When running in development mode (`debuggingMode = true`), the completion flow is simulated without actually redirecting to Prolific.
+
+## Data Structure
+
+The template stores data in Firestore using the following structure:
+
+### Production Data Collections
+- `exptData/{uid}` - Main experimental data
+- `sharedData/{docId}` - Shared experiment configuration
+
+### Development Data Collections (with `-dbug` suffix)
+- `exptData-dbug/{uid}` - Development experimental data
+- `sharedData-dbug/{docId}` - Development shared configuration
+
+The `-dbug` suffix ensures development data doesn't mix with production data.
+
+### Data Format
+
+Each participant's record typically includes:
+
+```javascript
+{
+  // User identification
+  "firebaseUId": "anonymous-user-id",
+  "prolificPId": "prolific-participant-id",
+  "prolificStudyId": "prolific-study-id",
+  "prolificSessionId": "prolific-session-id",
+  
+  // Version information
+  "version": "1.0.0",
+  "gitHash": "git-commit-hash",
+  
+  // Experiment metadata
+  "dateInit": Timestamp,
+  "dataComplete": Timestamp,
+  "debug": false,
+  
+  // Client information
+  "clientInfo": {
+    "browser": { /* browser details */ },
+    "os": { /* OS details */ },
+    "windowSize": { /* screen dimensions */ }
+  },
+  
+  // Trial data
+  "trials": [
+    { /* trial 1 data */ },
+    { /* trial 2 data */ },
+    // ...
+  ],
+  
+  // May contain partial data
+  "trialsPartial": [
+    { /* incrementally saved trial data */ }
+  ]
 }
 ```
 
 ## Data Retrieval
 
-### Using the Retrieval Script
+The template includes a Python script to retrieve data from Firestore.
 
-1. Generate Firebase Admin credentials:
-   - Go to Firebase Console
-   - Project Settings > Service Accounts
-   - Generate New Private Key
-   - Save JSON file securely
+### Prerequisites
 
-2. Run retrieval script:
+1. Install Python 3.6+ if not already installed
+2. Install Firebase Admin SDK:
+   ```shell
+   pip install firebase-admin
+   ```
+
+### Firebase Admin SDK Credentials
+
+To access Firestore data, you need admin credentials:
+
+1. Go to Firebase Console > Project Settings > Service accounts
+2. Click "Generate new private key"
+3. Save the JSON file securely (never commit this to git!)
+
+### Using the Data Retrieval Script
+
+Run the script from the command line:
+
 ```shell
-python retrieve_data.py \
+python scripts/retrieve_data.py \
     --cred "path/to/firebase-adminsdk.json" \
-    --out "path/to/output" \
+    --out "path/to/output/directory" \
     --collection 'exptData' 'sharedData'
 ```
 
-### Data Format
+Parameters:
+- `--cred`: Path to your Firebase admin credentials
+- `--out`: Directory where data should be saved (will be created)
+- `--collection`: Firestore collections to download
 
-Retrieved data structure:
-```json
-{
-  "participant_id": {
-    "trials": [
-      {
-        "currentTrial": 0,
-        "response": "value",
-        "timestamp": "2024-01-01T12:00:00Z"
-      }
-      // ... more trials
-    ],
-    "metadata": {
-      "prolificPID": "...",
-      "studyID": "...",
-      "sessionID": "...",
-      "version": "1.0.0",
-      "commitHash": "abc123"
-    }
-  }
-  // ... more participants
-}
+For development data, use:
+```shell
+python scripts/retrieve_data.py \
+    --cred "path/to/firebase-adminsdk.json" \
+    --out "path/to/output/directory" \
+    --collection 'exptData-dbug' 'sharedData-dbug'
 ```
 
-## Data Security
+### Secure Credential Storage
 
-### Best Practices
+Never commit Firebase Admin SDK credentials to git. Instead:
 
-1. Secure credential storage:
-   - Never commit credentials to git
-   - Use encrypted storage for admin SDK key
-   - Limit access to production data
-
-2. Data backup:
-   - Regular exports
-   - Version control for analysis scripts
-   - Secure backup storage
-
-3. Data cleanup:
-   - Remove debug data regularly
-   - Archive completed studies
-   - Maintain audit trail
+1. Store the credentials file in a secure location outside your repository
+2. Consider using an encrypted disk image or password manager
+3. Set up strict access controls for production data
 
 ## Analysis Pipeline
 
-### Example Analysis Script
+Once you've retrieved the data, you can analyze it using your preferred tools:
+
+### Python Example
 
 ```python
+import json
 import pandas as pd
-import firebase_admin
-from firebase_admin import credentials, firestore
 
-def load_experiment_data(cred_path):
-    cred = credentials.Certificate(cred_path)
-    firebase_admin.initialize_app(cred)
-    db = firestore.client()
-    
-    # Get all documents from exptData collection
-    docs = db.collection('exptData').stream()
-    
-    # Convert to pandas DataFrame
-    data = []
-    for doc in docs:
-        participant_data = doc.to_dict()
-        # Flatten trial data
-        for trial in participant_data['trials']:
-            trial_data = {
-                'participant_id': doc.id,
-                **participant_data['metadata'],
-                **trial
-            }
-            data.append(trial_data)
-    
-    return pd.DataFrame(data)
+# Load the exported JSON data
+with open('path/to/exptData.json', 'r') as f:
+    data = json.load(f)
+
+# Convert to DataFrame
+all_trials = []
+for participant_id, participant_data in data.items():
+    for trial in participant_data.get('trials', []):
+        trial_data = {
+            'participant_id': participant_id,
+            'prolific_id': participant_data.get('prolificPId', ''),
+            'version': participant_data.get('version', ''),
+            **trial
+        }
+        all_trials.append(trial_data)
+
+df = pd.DataFrame(all_trials)
+
+# Basic analysis
+print(f"Number of participants: {len(data)}")
+print(f"Number of trials: {len(df)}")
+print(f"Average accuracy: {df['correct'].mean():.2f}")
 ```
+
+## Data Privacy and Security
+
+Consider these best practices:
+
+1. Keep participant identifiers separate from experimental data when possible
+2. Use anonymous IDs rather than personally identifiable information
+3. Store admin credentials securely
+4. Follow institutional guidelines for data storage and privacy
+5. Regularly backup your data
 
 ## Next Steps
 
-- Return to [[Development Workflow]]
-- Review [[Deployment Guide]]
+- Return to the [[Development Workflow]] to continue building your experiment
+- Explore the [[Deployment Guide]] for more deployment options

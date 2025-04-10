@@ -2,56 +2,56 @@
 
 This guide walks you through setting up your development environment for the jsPsych template.
 
-## Setup
-- Visual Studio Code (or other IDE)
-- Git
-- Node.js
-- Yarn
-- Firebase
-- Firestore
-- Prolific
+## Prerequisites
 
+You'll need the following tools installed on your system:
 
-This template is designed to work with minimal upfront setup. At a minimum, you should have an IDE (VS Code is recommended), Node.js, and Yarn.
-
-## Prerequisites  
+- **Node.js** (LTS version recommended)
+- **Yarn** (package manager)
+- **Git** (version control)
+- **A code editor** (VS Code recommended)
 
 ### Node.js
 
-It is common practice to install [Node.js](https://nodejs.org/en/) with a version manager. I use [fnm](https://github.com/Schniz/fnm?tab=readme-ov-file). You could also consider 
-- [fnm](https://github.com/Schniz/fnm?tab=readme-ov-file)
-- [nvm](https://github.com/nvm-sh/nvm?tab=readme-ov-file#about)
-- [n](https://github.com/tj/n?tab=readme-ov-file)
+It's recommended to install [Node.js](https://nodejs.org/) with a version manager. Options include:
+
+- [fnm](https://github.com/Schniz/fnm) (Fast Node Manager)
+- [nvm](https://github.com/nvm-sh/nvm) (Node Version Manager)
+- [n](https://github.com/tj/n)
 - [Volta](https://volta.sh/)
-- [homebrew](https://formulae.brew.sh/formula/node) (unlike the others, this is not a version manager, it will install a single system-wide node)
+- [homebrew](https://formulae.brew.sh/formula/node) (installs a single system-wide Node version)
 
 ### Yarn
 
-[Yarn](https://yarnpkg.com) is a package manager. To install it, you can follow the official [install guide](https://yarnpkg.com/getting-started/install), or just use the commands given in the [Installing Dependencies](#Installing-Dependencies) section below.
+[Yarn](https://yarnpkg.com) is the package manager used in this template. To install it:
 
-<!-- ### Setup your IDE -->
-<!-- ### Git (and GitHub) -->
+```shell
+# Enable corepack (built into recent Node.js versions)
+corepack enable
 
-## Fork the template
+# If that fails, you might need to install it globally first
+npm install -g corepack
+```
+
+## Fork the Template
 
 1. Fork the template repository:
-   - Go to [jspsych-template](https://github.com/daeh/jspsych-template)
+   - Go to the template repository
    - Click `Use this template`
    - Select `Create a new repository`
 
 2. Clone your fork:
-```shell
-git clone --branch main https://github.com/YOUR-USERNAME/YOUR-REPO.git your-project-name
-cd your-project-name
-```
-(replacing `YOUR-USERNAME` and `YOUR-REPO`).
+   ```shell
+   git clone --branch main https://github.com/YOUR-USERNAME/YOUR-REPO.git your-project-name
+   cd your-project-name
+   ```
+   (replacing `YOUR-USERNAME` and `YOUR-REPO` with your GitHub username and repository name)
 
 ## Installing Dependencies
 
-```shell
-# Enable corepack
-corepack enable
+From within your project directory:
 
+```shell
 # Set yarn version
 yarn set version stable
 
@@ -59,64 +59,43 @@ yarn set version stable
 yarn install
 ```
 
-If `corepack enable` fails, running `npm install -g corepack` might be necessary.
-
 ## IDE Configuration
 
-### VS Code Setup
-<!-- 1. Install required extensions:
-  - ESLint
-  - Prettier - Code formatter
-  - Tailwind CSS IntelliSense -->
+### VS Code Setup (Recommended)
 
 1. Open the workspace:
-  - File > Open Workspace from File...
-  - Select `VSCodeProject.code-workspace`
+   - Open VS Code
+   - File > Open Workspace from File...
+   - Select `VSCodeProject.code-workspace`
 
-2. Install the required extensions
-  - When you open `VSCodeProject.code-workspace` for the first time, VS Code will prompt you to install the recommended extensions. If you allow this, it will install this list from the `code-workspace` file:
+2. Install the recommended extensions:
+   - When you open the workspace file for the first time, VS Code will prompt you to install the recommended extensions:
+     - ESLint (`dbaeumer.vscode-eslint`)
+     - Prettier (`esbenp.prettier-vscode`)
+     - Tailwind CSS IntelliSense (`bradlc.vscode-tailwindcss`)
+     - ZipFS (`arcanis.vscode-zipfs`) - for working with Yarn PnP
+     - Pretty TypeScript Errors (`yoavbls.pretty-ts-errors`)
+     - Code Spell Checker (`streetsidesoftware.code-spell-checker`)
 
-```json
-"extensions": {
-  "recommendations": [
-    "dbaeumer.vscode-eslint", 
-    "esbenp.prettier-vscode", 
-    "bradlc.vscode-tailwindcss", 
-    "arcanis.vscode-zipfs", 
-    "yoavbls.pretty-ts-errors", 
-    "streetsidesoftware.code-spell-checker"
-  ]
-}
-```
-
-If these are not installed automatically, you can install them manually by search for each `id` (e.g. `dbaeumer.vscode-eslint`).
-
-
-<!-- ### IntelliJ IDEA/WebStorm Setup
-1. Enable ESLint:
-  - Settings > Languages & Frameworks > JavaScript > Code Quality Tools > ESLint
-  - Enable "Automatic ESLint configuration"
-  - Enable "Run eslint --fix on save"
-  - Add to "Run for files": `{**/*,*}.{ts,mts,cts,tsx,mtsx,js,mjs,cjs,jsx,mjsx,html,vue}`
-
-2. Enable Prettier:
-  - Settings > Languages & Frameworks > JavaScript > Prettier
-  - Enable "Automatic Prettier configuration"
-  - Enable "Run on save"
-  - Add to "Run for files": `{**/*,*}.{ts,mts,cts,tsx,mtsx,js,mjs,cjs,jsx,mjsx,json,html,css,scss,vue,astro}` -->
+   If the prompt doesn't appear, you can install these extensions manually from the Extensions sidebar.
 
 ## Verifying Installation
 
-1. Start the development server (from within the project directory):
-```shell
-yarn dev
-```
+1. Start the development server:
+   ```shell
+   yarn dev
+   ```
 
-2. Open your browser and navigate to the URL shown in the terminal (usually `http://localhost:5173`)
+2. Open your browser to the URL shown in the terminal (usually `http://localhost:5173`)
 
-3. You should see the template homepage
+3. You should see the template experiment with a "Let's Go!" button
+
+4. Click the button to run through the sample experiment
+
+5. If you're in debugging mode (default), you'll see a "Debug Panel" button that shows the data being stored in the mock database
 
 ## Next Steps
 
-- Continue to [[Firebase Setup]] to configure your backend
-- Check out the [[Development Workflow]] to start building your experiment
+- Customize `appConfig.ts` with your information
+- Continue to [[Development Workflow]] to start building your experiment
+- Set up Firebase by following the [[Firebase Setup]] guide when you're ready to deploy

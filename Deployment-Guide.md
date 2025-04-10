@@ -1,13 +1,30 @@
 # Deployment Guide
 
-> [!WARNING]  
-> This section is under construction. Some of this information is out of date with the latest release of the template. Use with caution.
+This guide covers deploying your experiment to Firebase Hosting. The deployment process ensures your experiment is accessible online and creates permanent snapshots of your code for reproducibility.
 
-This guide covers deploying your experiment to Firebase Hosting.
+## Pre-Deployment Checklist
 
-## Release Process
+Before deploying, verify the following:
 
-The template includes a release script that automates deployment:
+1. **Code Quality**
+   - Run `yarn lint` to format code and check for errors
+   - Fix any TypeScript errors or ESLint warnings
+   - Remove any development-only `console.log` statements
+
+2. **Firebase Configuration**
+   - Verify you've completed the [[Firebase Setup]] steps
+   - Check that `firebaseCred` in `creds.ts` contains your Firebase credentials
+   - Ensure Firestore security rules are deployed with `yarn deploy-rules`
+
+3. **Testing**
+   - Test your experiment locally with `simulateMockDatabase = false` to verify Firestore connectivity
+   - Check that data is correctly saved to Firestore
+   - Test in multiple browsers
+   - Verify response collection and completion code display
+
+## Deployment with Release Script
+
+The template includes a release script that automates the deployment process with version tracking:
 
 ```shell
 yarn release
@@ -15,119 +32,103 @@ yarn release
 
 ### What the Release Script Does
 
-1. Prompts for version increment
-2. Creates git commit
-3. Injects version and git hash
-4. Builds the project
-5. Deploys to Firebase
+1. Prompts you to increment the version number (major, minor, or patch)
+2. Creates a git commit with the version change
+3. Injects the version number and git commit hash into the built application
+4. Builds and optimizes the application
+5. Deploys to Firebase Hosting
 
-### Manual Deployment Steps
+This approach ensures that the exact code version used for each participant is tracked in your data.
 
-If you prefer to deploy manually:
+### Version Tracking
+
+Each participant's data includes:
+- The version number from `package.json`
+- The git commit hash
+- A timestamp
+
+This makes your research reproducible by allowing you to identify exactly which code was used to collect specific data.
+
+## Manual Deployment Steps
+
+If you prefer to deploy manually without the release script:
 
 1. Build the project:
-```shell
-yarn build
-```
+   ```shell
+   yarn build:prod
+   ```
 
 2. Deploy to Firebase:
-```shell
-yarn deploy
-```
+   ```shell
+   yarn deploy
+   ```
 
-## Version Control
+Note that this method does not automatically update version numbers or commit to git.
 
-### Git Workflow
+## Testing Deployed Application
 
-1. Create feature branch:
-```shell
-git checkout -b feature/my-feature
-```
+After deployment:
 
-2. Make changes and commit:
-```shell
-git add .
-git commit -m "Description of changes"
-```
+1. Visit your Firebase Hosting URL (shown after deployment, usually `https://your-project-id.web.app`)
+2. Complete a test run of your experiment
+3. Verify data is correctly saved to Firestore by checking the Firebase Console
+4. Test Prolific integration if applicable
 
-3. Push changes:
-```shell
-git push origin feature/my-feature
-```
-
-4. Create pull request and merge
-
-## Pre-deployment Checklist
-
-### Code Quality
-- [ ] Run `yarn lint` to check formatting
-- [ ] Run TypeScript compiler
-- [ ] Remove any console.log statements
-- [ ] Check for unused imports
-
-### Firebase Configuration
-- [ ] Update Firestore rules if needed
-- [ ] Verify Authentication settings
-- [ ] Check Firebase quotas and limits
-
-### Testing
-- [ ] Test with production Firebase config
-- [ ] Verify data storage
-- [ ] Test Prolific integration
-- [ ] Cross-browser testing
-
-## Deployment Verification
-
-After deploying:
-
-1. Visit your Firebase-hosted URL
-2. Complete test run of experiment
-3. Verify data in Firestore
-4. Check browser console for errors
-5. Test Prolific integration
-
-## Monitoring
+## Monitoring Your Deployment
 
 ### Firebase Console
-Monitor your deployment in Firebase Console:
-- Hosting tab for deployment status
-- Authentication tab for user activity
-- Firestore tab for database operations
 
-### Analytics
-If enabled, check Google Analytics for:
-- User engagement
-- Error rates
-- Performance metrics
+Monitor your deployment in the Firebase Console:
 
-## Troubleshooting
+- **Hosting**: View deployment status and history
+- **Authentication**: Monitor user sessions
+- **Firestore**: Check database operations and data storage
+- **Usage**: Monitor quotas and limits
 
-### Common Deployment Issues
+### Analytics (If Enabled)
 
-1. **Build Failures**
-   - Check build output
-   - Verify dependencies
-   - Check TypeScript errors
+If you enabled Google Analytics during Firebase setup:
 
-2. **Firebase Errors**
-   - Verify Firebase CLI login
-   - Check project permissions
-   - Validate firebase.json
+- View user engagement metrics
+- Monitor error rates
+- Check performance statistics
 
-3. **Data Storage Issues**
-   - Check Firestore rules
-   - Verify authentication flow
-   - Check database permissions
+## Updating Your Deployment
+
+To update your deployed experiment:
+
+1. Make your changes locally
+2. Test thoroughly
+3. Run the release script again:
+   ```shell
+   yarn release
+   ```
 
 ## Rollback Process
 
-If needed, rollback to previous version:
+If you need to revert to a previous version:
 
-1. Find previous deployment in Firebase Console
-2. Click "Rollback"
-3. Verify rollback success
+1. In the Firebase Console, go to Hosting
+2. Find the previous deployment in the deployment history
+3. Click "Rollback" next to the version you want to restore
+4. Verify the rollback was successful by visiting your site
+
+## Multiple Environments
+
+For more complex research projects, you might want separate development and production environments:
+
+1. Create separate Firebase projects (e.g., "my-experiment-dev" and "my-experiment-prod")
+2. Use `.firebaserc` to manage multiple project targets
+3. Deploy to different environments as needed:
+   ```shell
+   firebase use dev
+   yarn deploy
+   
+   firebase use prod
+   yarn deploy
+   ```
 
 ## Next Steps
 
-- Set up [[Data Collection]]
-- Return to [[Development Workflow]]
+- Continue to [[Data Collection]] to set up Prolific integration
+- Learn how to retrieve data with the data retrieval script
